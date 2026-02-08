@@ -3,51 +3,79 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>My Valentine?</title>
+  <title>Ayushi ❤️ Neeraj</title>
   <style>
-    :root { --bg1:#fff1f6; --bg2:#ffe4ef; --txt:#2b2b2b; }
     * { box-sizing: border-box; }
+
     body{
       margin:0; min-height:100vh; display:grid; place-items:center;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--txt);
-      background: radial-gradient(circle at 20% 20%, var(--bg2), transparent 55%),
-                  radial-gradient(circle at 80% 30%, #ffd1e3, transparent 55%),
-                  linear-gradient(180deg, var(--bg1), #ffffff);
+      color: white;
+      background:
+        linear-gradient(rgba(0,0,0,0.42), rgba(0,0,0,0.42)),
+        url("bg.jpg") center/cover no-repeat;
       overflow:hidden;
+      padding: 18px;
     }
+
     .card{
-      width:min(92vw, 520px);
-      background: rgba(255,255,255,.75);
-      border: 1px solid rgba(255, 105, 180, .25);
+      width:min(92vw, 560px);
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255, 255, 255, .18);
       border-radius: 24px;
-      box-shadow: 0 18px 60px rgba(0,0,0,.08);
-      padding: 28px 22px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.25);
+      padding: 22px 18px;
       text-align:center;
       backdrop-filter: blur(10px);
       position:relative;
     }
-    h1{ margin: 8px 0 6px; font-size: clamp(26px, 4vw, 36px); }
-    p{ margin: 0 0 18px; opacity:.85; line-height:1.35; }
+
     .heart{
       font-size: 44px;
       animation: pulse 1.2s infinite ease-in-out;
       display:inline-block;
       filter: drop-shadow(0 10px 18px rgba(255,105,180,.25));
+      margin-top: 4px;
     }
     @keyframes pulse{
       0%,100%{ transform: scale(1); }
       50%{ transform: scale(1.12); }
     }
+
+    h1{ margin: 10px 0 8px; font-size: clamp(24px, 4vw, 34px); }
+    p{ margin: 0 0 14px; opacity:.95; line-height:1.45; }
+
+    /* Slideshow */
+    .slideshow{
+      width: min(86vw, 480px);
+      height: 220px;
+      margin: 14px auto 14px;
+      border-radius: 18px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 12px 30px rgba(0,0,0,.20);
+      background: rgba(0,0,0,.15);
+      position:relative;
+    }
+    .slideshow img{
+      width:100%; height:100%;
+      object-fit: cover;
+      position:absolute; inset:0;
+      opacity:0;
+      transition: opacity 900ms ease;
+      transform: scale(1.02);
+    }
+    .slideshow img.active{ opacity:1; }
+
     .btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top: 10px; }
     button{
       border:0; cursor:pointer;
       border-radius: 999px;
       padding: 12px 16px;
       font-size: 16px;
-      font-weight: 650;
-      transition: transform .12s ease, box-shadow .12s ease;
-      box-shadow: 0 10px 22px rgba(0,0,0,.08);
+      font-weight: 700;
+      transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
       user-select:none;
     }
     button:active{ transform: translateY(1px) scale(.99); }
@@ -56,47 +84,103 @@
       color:white;
     }
     #no{
-      background: white;
+      background: rgba(255,255,255,.95);
       border: 1px solid rgba(0,0,0,.12);
-      color:#333;
+      color:#222;
       position:relative;
     }
+
     .note{
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 13px;
-      opacity:.7;
-    }
-    .footer{
-      margin-top: 18px;
-      font-size: 14px;
       opacity:.85;
     }
+
+    .footer{
+      margin-top: 16px;
+      font-size: 14px;
+      opacity:.98;
+    }
     .hidden{ display:none; }
+
+    /* Music pill */
+    .music-pill{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.25);
+      font-size: 14px;
+      opacity: .95;
+      margin: 6px auto 0;
+    }
+    .music-pill button{
+      padding: 8px 12px;
+      font-size: 14px;
+      box-shadow:none;
+      background: rgba(255,255,255,.92);
+      color:#222;
+      border: 1px solid rgba(0,0,0,.10);
+    }
+
     .confetti{
       position: fixed; inset: -10vh 0 0 0;
       pointer-events:none;
     }
   </style>
 </head>
+
 <body>
   <canvas class="confetti" id="confetti"></canvas>
 
-  <div class="card" id="card">
-    <div class="heart">💖</div>
-    <h1>Will you be my Valentine?</h1>
-    <p id="sub">I have a date planned with your favorite person (me). 😄</p>
+  <!-- Audio -->
+  <audio id="bgm" preload="auto" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
 
-    <div class="btns">
-      <button id="yes">Yes 💘</button>
-      <button id="no">No 🙈</button>
+  <div class="card" id="card">
+    <div class="heart">💘</div>
+
+    <h1>Ayushi… suno na ❤️</h1>
+
+    <p id="sub">
+      Ek filmy sawaal hai… par dil bilkul saccha hai. <br/>
+      <b>Ayushi</b>, is <b>Neeraj</b> ko apna Valentine banogi kya? 🌙✨
+    </p>
+
+    <!-- Slideshow -->
+    <div class="slideshow" aria-label="Our moments">
+      <img class="active" src="slide1.jpg" alt="Ayushi & Neeraj photo 1">
+      <img src="slide2.jpg" alt="Ayushi & Neeraj photo 2">
+      <img src="slide3.jpg" alt="Ayushi & Neeraj photo 3">
+      <img src="slide4.jpg" alt="Ayushi & Neeraj photo 4">
+      <img src="slide5.jpg" alt="Ayushi & Neeraj photo 5">
     </div>
 
-    <div class="note">Tip: if “No” is shy, try catching it 😅</div>
+    <!-- Music control -->
+    <div class="music-pill">
+      🎶 Romantic vibe: <span id="musicStatus">Off</span>
+      <button id="musicBtn" type="button">Play</button>
+    </div>
+
+    <div class="btns">
+      <button id="yes">Haan ❤️</button>
+      <button id="no">Nahi 🙈</button>
+    </div>
+
+    <div class="note">PS: “Nahi” thoda shy hai… pakad ke dikhao 😄</div>
 
     <div class="footer hidden" id="yay">
-      <h2 style="margin:14px 0 6px;">YAYYYYY 🥰</h2>
-      <p style="margin:0 0 10px;">You just made me the happiest person alive.</p>
-      <p style="margin:0;">Now come here… hug + kiss tax due immediately 💞</p>
+      <h2 style="margin:14px 0 6px;">Haan?! 😍</h2>
+      <p style="margin:0 0 10px;">
+        Ayushi… ab toh officially filmy scene set ho gaya. 💞
+      </p>
+      <p style="margin:0;">
+        Neeraj ka haath pakdo — aur ek tight hug pending hai. 🤍
+      </p>
     </div>
   </div>
 
@@ -106,7 +190,46 @@
     const yay = document.getElementById('yay');
     const sub = document.getElementById('sub');
 
-    // Make "No" dodge the cursor/taps
+    // Music
+    const bgm = document.getElementById('bgm');
+    const musicBtn = document.getElementById('musicBtn');
+    const musicStatus = document.getElementById('musicStatus');
+    let musicOn = false;
+
+    async function startMusic() {
+      try{
+        await bgm.play();
+        musicOn = true;
+        musicStatus.textContent = "On";
+        musicBtn.textContent = "Pause";
+      }catch(e){
+        // Autoplay blocked until user interacts — that's fine.
+      }
+    }
+
+    function toggleMusic(){
+      if(!musicOn){
+        startMusic();
+      }else{
+        bgm.pause();
+        musicOn = false;
+        musicStatus.textContent = "Off";
+        musicBtn.textContent = "Play";
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // Also start music on first user tap anywhere (best for phones)
+    let firstInteraction = true;
+    document.addEventListener('click', () => {
+      if(firstInteraction){
+        firstInteraction = false;
+        startMusic();
+      }
+    }, { once: false });
+
+    // "No" dodges
     function dodge() {
       const card = document.getElementById('card');
       const rect = card.getBoundingClientRect();
@@ -115,8 +238,8 @@
       const maxX = rect.width - btnRect.width - 24;
       const maxY = rect.height - btnRect.height - 24;
 
-      const x = Math.random() * maxX;
-      const y = Math.random() * maxY;
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
 
       no.style.position = "absolute";
       no.style.left = `${x + 12}px`;
@@ -127,15 +250,26 @@
     no.addEventListener('click', dodge);
     no.addEventListener('touchstart', (e) => { e.preventDefault(); dodge(); }, {passive:false});
 
+    // Slideshow
+    const slides = Array.from(document.querySelectorAll('.slideshow img'));
+    let idx = 0;
+    setInterval(() => {
+      slides[idx].classList.remove('active');
+      idx = (idx + 1) % slides.length;
+      slides[idx].classList.add('active');
+    }, 2600);
+
+    // Yes click
     yes.addEventListener('click', () => {
-      sub.textContent = "Best decision ever 😍";
+      sub.innerHTML = "Toh phir… <b>Ayushi ❤️ Neeraj</b> — ab love story officially on! 🥰✨";
       yay.classList.remove('hidden');
       launchConfetti();
+      startMusic(); // make sure it plays once she clicks
       no.disabled = true;
       no.style.opacity = 0.4;
     });
 
-    // Simple confetti
+    // Confetti
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     let W, H, pieces = [];
@@ -178,10 +312,11 @@
 
     function launchConfetti(){
       makePieces();
-      // Don't set colors per your theme? We’ll let the browser default fillStyle unless set.
-      // But canvas needs a fill style, so we’ll cycle hues subtly:
       let hue = 330;
-      setInterval(() => { hue = (hue + 7) % 360; ctx.fillStyle = `hsl(${hue} 90% 60%)`; }, 50);
+      setInterval(() => {
+        hue = (hue + 7) % 360;
+        ctx.fillStyle = `hsl(${hue} 90% 60%)`;
+      }, 50);
     }
 
     draw();
